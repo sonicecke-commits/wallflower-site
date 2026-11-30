@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://*.goatcounter.com https://assets.mailerlite.com; form-action 'self' https://assets.mailerlite.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy · Wallflower</title>
 <meta name="description" content="How Wallflower handles your information, and how its paid links work.">
@@ -66,7 +67,7 @@ a:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius
 <li><strong>GitHub</strong> hosts this site and its fonts. It receives your IP address and browser details when a page loads.</li>
 <li><strong>Amazon</strong> handles everything after you click a paid link, as described above.</li>
 <li><strong>MailerLite</strong> runs our email list, if you join. The form sends your details straight to MailerLite; no MailerLite script runs on our pages. Its servers may be in the European Union. Our emails only link back to this site.</li>
-<li><strong>GoatCounter</strong> counts visits as described above. Its script loads from gc.zgo.at and receives your IP address and browser details, which it does not store.</li>
+<li><strong>GoatCounter</strong> counts visits as described above. Its counting script is hosted on this site; each count goes to GoatCounter, which receives your IP address and browser details and does not store them.</li>
 <li><strong>Google</strong> (Gmail) holds our business email.</li>
 <li><strong>Anthropic</strong>: we use an AI assistant (Claude) to help run the business. It may read totals and messages you send us.</li>
 </ul>
