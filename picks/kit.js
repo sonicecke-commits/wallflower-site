@@ -6,6 +6,7 @@
    What is counted (GoatCounter, no cookies, no personal data kept):
      - a visit to this page, with ?src= (or utm_source) as the source, e.g. ?src=instagram
      - "out/<ASIN>"  : a click on a "Check today's price" (Amazon) button (same source attached)
+     - "outhold/<ASIN>": a long-press or right-click on one (may not open Amazon, so kept apart from out/)
      - "signup"      : a sign-up sent to MailerLite (same source attached)
    We never load, fetch or read anything from Amazon; we only note that a button was clicked. */
 (function () {
@@ -28,18 +29,28 @@
     document.head.appendChild(s);
   }
   function count(path, title) {
-    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title, event: true }) } catch (e) {}
+    try {
+      if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: path, title: title, event: true }); return }
+      /* Fallback (2026-12-04): GoatCounter's script hasn't loaded yet (it loads async), so send the same event
+         straight to GoatCounter with sendBeacon, which survives leaving the page. Same fields, no cookies. */
+      if (cfg.gc && navigator.sendBeacon)
+        navigator.sendBeacon('https://' + cfg.gc + '.goatcounter.com/count?e=true&p=' + encodeURIComponent(path) +
+          '&t=' + encodeURIComponent(title) + '&r=' + encodeURIComponent(src) + '&rnd=' + Math.random().toString(36).slice(2))
+    } catch (e) {}
   }
 
-  function onOut(e) {
+  function onOut(e, prefix) {
     var a = e.target.closest && e.target.closest('a[href*="amazon.com"]');
     if (!a) return;
     var m = a.href.match(/\/dp\/([A-Z0-9]{10})/i), card = a.closest('.pick, article, li');
     var h = card && card.querySelector('h3');
-    count('out/' + (a.closest('.gift') ? 'gift-' : '') + (m ? m[1].toUpperCase() : 'other'), 'Amazon click: ' + (h ? h.textContent.trim() : (m ? m[1] : 'link')));
+    count((prefix || 'out/') + (a.closest('.gift') ? 'gift-' : '') + (m ? m[1].toUpperCase() : 'other'), 'Amazon click: ' + (h ? h.textContent.trim() : (m ? m[1] : 'link')));
   }
   document.addEventListener('click', onOut);
   document.addEventListener('auxclick', function (e) { if (e.button === 1) onOut(e) });   // middle-click, new tab
+  /* Long-press on a phone (or right-click) opens a menu instead of a click, so "Open in new tab" was never counted.
+     It is counted apart as "outhold/<ASIN>", because a long-press may end without opening Amazon: out/* stays taps only. */
+  document.addEventListener('contextmenu', function (e) { onOut(e, 'outhold/') });
 
   /* ---- deal badges ----
      deals.json (next to this file) lists deals Sam saw on Amazon in his weekly check. We never fetch from Amazon.
