@@ -31,11 +31,14 @@
   function count(path, title) {
     try {
       if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: path, title: title, event: true }); return }
-      /* Fallback (2026-12-04): GoatCounter's script hasn't loaded yet (it loads async), so send the same event
-         straight to GoatCounter with sendBeacon, which survives leaving the page. Same fields, no cookies. */
-      if (cfg.gc && navigator.sendBeacon)
+      /* Fallback (2026-12-04): GoatCounter's script hasn't loaded yet (it loads async), so send the event straight
+         to GoatCounter with sendBeacon, which survives leaving the page. Path, title, source and bot flag only; no
+         cookies. Honours GoatCounter's "skip my own visits" setting and skips localhost. */
+      var self = false; try { self = localStorage.getItem('skipgc') === 't' } catch (er) {}
+      if (cfg.gc && navigator.sendBeacon && !self && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname))
         navigator.sendBeacon('https://' + cfg.gc + '.goatcounter.com/count?e=true&p=' + encodeURIComponent(path) +
-          '&t=' + encodeURIComponent(title) + '&r=' + encodeURIComponent(src) + '&rnd=' + Math.random().toString(36).slice(2))
+          '&t=' + encodeURIComponent(title) + '&r=' + encodeURIComponent(src || document.referrer) +
+          '&b=' + (navigator.webdriver ? 153 : 0) + '&rnd=' + Math.random().toString(36).slice(2))
     } catch (e) {}
   }
 
@@ -48,7 +51,8 @@
   }
   document.addEventListener('click', onOut);
   document.addEventListener('auxclick', function (e) { if (e.button === 1) onOut(e) });   // middle-click, new tab
-  /* Long-press on a phone (or right-click) opens a menu instead of a click, so "Open in new tab" was never counted.
+  /* Long-press (Android; iPhone Safari usually fires no event for it) or right-click opens a menu instead of a click,
+     so "Open in new tab" was never counted.
      It is counted apart as "outhold/<ASIN>", because a long-press may end without opening Amazon: out/* stays taps only. */
   document.addEventListener('contextmenu', function (e) { onOut(e, 'outhold/') });
 
