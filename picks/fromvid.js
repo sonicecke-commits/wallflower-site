@@ -17,7 +17,9 @@
   c.style.cssText = '--t:0deg';
   c.querySelectorAll('[id]').forEach(function (x) { x.removeAttribute('id') });
   c.querySelectorAll('a.more').forEach(function (a) { a.remove() });
-  c.querySelectorAll('label[for]').forEach(function (l) { l.removeAttribute('for') });
+  c.querySelectorAll('label[for]').forEach(function (l) {   /* the label pointed at the original: name the copy's control directly */
+    var ctl = c.querySelector('select, input'); if (ctl) ctl.setAttribute('aria-label', l.textContent.trim()); l.removeAttribute('for');
+  });
   c.querySelectorAll('select[data-swap]').forEach(function (sel) {   /* size pickers: drive the copy's own button */
     var a = c.querySelector('a[href*="amazon.com"]');
     sel.removeAttribute('data-swap');
