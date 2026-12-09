@@ -17,6 +17,13 @@
   c.style.cssText = '--t:0deg';
   c.querySelectorAll('[id]').forEach(function (x) { x.removeAttribute('id') });
   c.querySelectorAll('a.more').forEach(function (a) { a.remove() });
+  c.querySelectorAll('label[for]').forEach(function (l) { l.removeAttribute('for') });
+  c.querySelectorAll('select[data-swap]').forEach(function (sel) {   /* size pickers: drive the copy's own button */
+    var a = c.querySelector('a[href*="amazon.com"]');
+    sel.removeAttribute('data-swap');
+    sel.addEventListener('change', function () { if (a) a.href = sel.value });
+    if (a) a.href = sel.value;
+  });
   c.querySelectorAll('img[loading]').forEach(function (i) { i.loading = 'eager' });
   var sec = document.createElement('section');
   sec.className = 'fromvid'; sec.setAttribute('aria-labelledby', 'h-fromvid');
