@@ -445,6 +445,7 @@ h1,h2,footer .name,.mark{font-variant-ligatures:no-common-ligatures;font-feature
 @media (max-width:860px){.close .scrim{background:linear-gradient(180deg,rgba(20,22,24,.45) 0%,rgba(20,22,24,.78) 50%,rgba(20,22,24,.86) 100%)}}
 .close small{opacity:1;background:rgba(20,22,24,.82);padding:3px 8px;border-radius:3px}
 </style>
+<style>/* from the video (click test 1, 2026-12-09) */.fromvid{padding:28px 0 6px}.fromvid h2{margin:0 0 6px;font-size:clamp(24px,2.6vw,32px);line-height:1.15;color:var(--fg)}.fromvid .fv-paid{margin:0 0 14px;color:var(--fg-2);font-size:15px}.fromvid .fv-paid a{color:inherit}.fromvid .fv-list{display:block;list-style:none;margin:0;padding:0;max-width:640px}.fromvid .fv-list>li{transform:none!important;opacity:1!important}.fromvid .fv-all{display:inline-block;margin:14px 0 4px;color:var(--fg);font-weight:600}</style>
 </head>
 <body>
 <a class="skip" href="#hall">Skip to the picks</a>
@@ -725,6 +726,7 @@ function apply(v){let n=0;picks.forEach(p=>{const on=v==='all'||p.dataset.ride.s
 const glRows=[...document.querySelectorAll('.gl tbody tr')];document.querySelectorAll('input[name=ride]').forEach(r=>r.addEventListener('change',()=>glRows.forEach(t=>t.classList.toggle('off',!(r.value==='all'||t.dataset.ride.split(' ').includes(r.value))))));
 document.querySelectorAll('input[name=ride]').forEach(r=>r.addEventListener('change',()=>apply(r.value)));
 </script>
+<script src="fromvid.js" data-brand="Wallflower" data-all="#glance"></script>
 <script src="kit.js" data-gc="wallflowerbikes" data-bar="Want a heads-up when a pick changes?" data-bar-btn="Email me" defer></script>
 <script>/* gl-compact */(function(){var sec=document.querySelector('.glance');if(!sec)return;var rows=sec.querySelectorAll('.gl tbody tr');var SHOW=3;if(rows.length<=SHOW+1)return;
 [].forEach.call(rows,function(r,i){if(i>=SHOW)r.classList.add('gl-more')});
